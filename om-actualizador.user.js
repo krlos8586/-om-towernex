@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         O&M TowerNex · actualizador
 // @namespace    lps-om-towernex
-// @version      1.0.0
+// @version      1.0.1
 // @description  Actualiza la página O&M LPS/TowerNex con Sitetracker y el SharePoint de TowerNex usando tu propia sesión. SOLO LECTURA: no crea, edita ni borra nada en TowerNex.
 // @author       LPS Grupo
 // @match        https://krlos8586.github.io/-om-towernex/*
@@ -21,7 +21,7 @@
 // ==/UserScript==
 (function(){
 'use strict';
-const VERSION='1.0.0';
+const VERSION='1.0.1';
 const SP_HOST='https://towernexcolombiasas.sharepoint.com';
 const SP_BASE='/sites/TowerNex-ContratistasOM/';
 const ST_URL='https://towernex.my.site.com/scp/s/';
@@ -81,7 +81,7 @@ if(location.hostname==='towernex.my.site.com'){
     const j=JSON.parse((await r.text()).replace(/^while\\(1\\);/,''));if(!j.actions||j.actions[0].state!=='SUCCESS')throw new Error('consulta-rechazada');return j.actions[0].returnValue}
    const P='sitetracker__',J='sitetracker__Job__c.',Sv='sitetracker__Site__c.';
    const jf=['Name',P+'Job_Type__c',P+'Category__c',P+'Sub_Category__c',P+'Description__c',P+'Customer_Comments__c',P+'Completion_Notes__c',P+'Preferred_Start__c',P+'Due_Date__c',P+'Scheduled_Start__c',P+'Scheduled_End__c',P+'Actual_Start__c',P+'Actual_End__c',P+'Is_Job_Delayed__c','Report_Date__c',P+'Job_Status__c',P+'Priority__c',P+'Activity__c',P+'Related_Job_Reason__c',P+'Site__r.Name',P+'Vendor__r.Name',P+'Job_Template__r.Name',P+'Ticket__r.Name',P+'Customer__r.Name',P+'Related_Job__r.Name'];
-   const sf=['Name','Site_ID__c',P+'City__c',P+'State__c',P+'Full_Address__c',P+'Site_Type__c',P+'Site_Description__c',P+'Site_Status__c',P+'Lat__c',P+'Long__c','Structure_type_I__c','Structure_type_II__c','Structure_Height__c','Lifeline__c','LifelineVendor__c','Lifeline_Manufacture_Date__c','Lifeline_Certification_Date__c','AccessType__c','st_telecom__Access_Instructions__c','st_telecom__Visiting_Hours__c','st_telecom__Site_Restrictions__c','Environment_tipology__c','Preventive_Contractor__r.Name','Corrective_Contractor__r.Name','OYM__c','Power_supply_type__c','st_telecom__Site_Name__c','Claro_Site_Code__c','On_Air_Year__c','st_telecom__Power_Provider__c','Structure_Factory__c'];
+   const sf=['Name','Site_ID__c',P+'City__c',P+'State__c',P+'Full_Address__c',P+'Site_Type__c',P+'Site_Description__c',P+'Site_Status__c',P+'Lat__c',P+'Long__c','Structure_type_I__c','Structure_type_II__c','Site_Type_II__c','Structure_Height__c','Lifeline__c','LifelineVendor__c','Lifeline_Manufacture_Date__c','Lifeline_Certification_Date__c','AccessType__c','st_telecom__Access_Instructions__c','st_telecom__Visiting_Hours__c','st_telecom__Site_Restrictions__c','Environment_tipology__c','Preventive_Contractor__r.Name','Corrective_Contractor__r.Name','OYM__c','Power_supply_type__c','st_telecom__Site_Name__c','Claro_Site_Code__c','On_Air_Year__c','st_telecom__Power_Provider__c','Structure_Factory__c'];
    const val=(rec,f)=>{const ps=f.split('.');let o=rec.fields[ps[0]];for(const p of ps.slice(1)){o=o&&o.value&&o.value.fields&&o.value.fields[p]}return o?(o.displayValue??o.value):null};
    const raw=(rec,f)=>{const o=rec.fields[f];return o?o.value:null};
    const key=f=>f.replace(/sitetracker__|st_telecom__/g,'').replace(/__c|__r/g,'');
